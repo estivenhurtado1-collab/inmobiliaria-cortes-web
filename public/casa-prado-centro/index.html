@@ -25,6 +25,17 @@
   .btn-wa:hover{background:#1ebe5a}
   .btn-am{background:var(--amarillo);color:var(--verde)}
 
+  /* Logo como en el banner */
+  .topbar{background:#fff;text-align:center;padding-top:16px;padding-bottom:14px;border-bottom:1px solid #eee}
+  .logo{display:inline-block;font-weight:700;font-size:20px;letter-spacing:5px;color:#A84C24;line-height:1.25;text-decoration:none}
+  .logo::after{content:"";display:block;width:44px;height:3px;background:#D56933;margin:8px auto 0}
+  /* Asesor */
+  .asesor{display:flex;gap:24px;align-items:center;background:var(--crema);border-radius:20px;padding:24px}
+  .asesor img{width:120px;height:120px;border-radius:50%;object-fit:cover;flex:0 0 120px}
+  .asesor h3{margin:0;font-size:20px;color:var(--verde)}
+  .asesor .rol{margin:2px 0 10px;color:var(--gris);font-size:14px}
+  .asesor p.q{margin:0 0 16px;font-size:16px}
+  .map{width:100%;aspect-ratio:4/3;border:0;border-radius:16px}
   /* Encabezado con el formato de marca */
   .band{background:var(--verde);color:var(--crema);text-align:center;padding-top:22px;padding-bottom:26px}
   .brand{font-size:14px;font-weight:600;color:#cfc7b9;margin:0 0 14px}
@@ -89,14 +100,16 @@
     .reel{max-width:360px;margin:0 auto}
     .bar-txt{display:none}
     .bar .btn{width:100%}
+    .asesor{flex-direction:column;text-align:center}
   }
 </style>
 </head>
 <body>
 
+<div class="topbar"><a class="logo" href="/">INMOBILIARIA<br>CORTÉS</a></div>
+
 <header class="band">
   <div class="wrap">
-    <p class="brand">Inmobiliaria <b>Cortés</b></p>
     <span class="pill">Se vende · Prado Centro, Medellín</span>
     <h1>Casa comercial en Prado Centro · Lote 192 m²</h1>
     <p class="price">$760 millones</p>
@@ -134,7 +147,7 @@
       <div class="ideal"><b>Ideal para:</b> instituto, preuniversitario, consultorios, fundación u oficinas.</div>
       <a class="btn btn-wa js-wa" href="#">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
-        Quiero visitarla
+        Agendar una visita
       </a>
     </div>
   </div>
@@ -148,7 +161,6 @@
       <figure><img src="fachada.jpg" alt="Fachada" loading="lazy"><figcaption>Fachada</figcaption></figure>
       <figure><img src="salon.jpg" alt="Salón" loading="lazy"><figcaption>Uno de los 5 salones</figcaption></figure>
       <figure><img src="oficina.jpg" alt="Oficina y recepción" loading="lazy"><figcaption>Oficina y recepción</figcaption></figure>
-      <figure><img src="lote.jpg" alt="Vista aérea del lote" loading="lazy"><figcaption>Ubicación del lote</figcaption></figure>
     </div>
   </div>
 </section>
@@ -167,7 +179,24 @@
       </table>
       <p class="note">Información normativa de referencia. Una pequeña parte del lote (1,67 %) aparece cruzada con un bien de interés cultural; debe confirmarse con Planeación antes de cualquier proyecto.</p>
     </div>
-    <img src="lote.jpg" alt="Vista aérea con el lote marcado" loading="lazy">
+    <iframe class="map" title="Mapa de la zona: Prado Centro, cerca a la estación Hospital del Metro" src="https://www.google.com/maps?q=Estaci%C3%B3n+Hospital+Metro+de+Medell%C3%ADn&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="asesor">
+      <img src="asesor.jpg" alt="Estiven Hurtado, Inmobiliaria Cortés" width="120" height="120" loading="lazy">
+      <div>
+        <h3>Estiven Hurtado</h3>
+        <p class="rol">Inmobiliaria Cortés</p>
+        <p class="q">Te acompaño en todo el proceso, desde la primera pregunta hasta la firma de la escritura.</p>
+        <a class="btn btn-wa js-wa" href="#">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
+          Hablar por WhatsApp
+        </a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -175,7 +204,7 @@
   <div class="wrap">
     <h2>¿Te interesa esta casa?</h2>
     <p>Escríbenos y agendamos una visita o te enviamos más información.</p>
-    <a class="btn btn-am js-wa" href="#">Escribir por WhatsApp</a>
+    <a class="btn btn-am js-wa" href="#">Hablar por WhatsApp</a>
   </div>
 </section>
 
@@ -186,7 +215,7 @@
     <div class="bar-txt"><b>$760 millones</b>Casa comercial · Prado Centro</div>
     <a class="btn btn-wa js-wa" href="#">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
-      Preguntar por WhatsApp
+      Pedir información
     </a>
   </div>
 </div>

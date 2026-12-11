@@ -11,10 +11,10 @@
 <style>
   *{box-sizing:border-box}
   body{margin:0;font-family:Poppins,system-ui,sans-serif;color:#1d2a21;background:#FAF3E8}
-  header{background:#183320;color:#FAF3E8;text-align:center;padding:36px 20px}
-  header p{margin:0;font-weight:700;font-size:22px}
-  header b{color:#FBC22A}
-  header span{display:block;margin-top:6px;color:#e9e2d6;font-size:15px}
+  header{background:#fff;text-align:center;padding:32px 20px;border-bottom:1px solid #eee}
+  .logo{margin:0;font-weight:700;font-size:22px;letter-spacing:5px;color:#A84C24;line-height:1.25}
+  .logo::after{content:"";display:block;width:44px;height:3px;background:#D56933;margin:10px auto 0}
+  header span{display:block;margin-top:12px;color:#5b6660;font-size:15px}
   main{max-width:1120px;margin:0 auto;padding:32px 20px 48px}
   h1{font-size:24px;color:#183320;margin:0 0 20px}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
@@ -28,7 +28,7 @@
 </style>
 </head>
 <body>
-<header><p>Inmobiliaria <b>Cortés</b></p><span>Inmuebles en venta en Medellín</span></header>
+<header><p class="logo">INMOBILIARIA<br>CORTÉS</p><span>Inmuebles en venta en Medellín</span></header>
 <main>
   <h1>Inmuebles disponibles</h1>
   <div class="grid">
