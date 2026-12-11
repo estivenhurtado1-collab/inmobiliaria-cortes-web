@@ -11,10 +11,10 @@
 <style>
   *{box-sizing:border-box}
   body{margin:0;font-family:Poppins,system-ui,sans-serif;color:#1f1f1f;background:#FAF3E8}
-  header{background:#183320;text-align:center;padding:32px 20px}
-  .logo{margin:0;font-weight:700;font-size:22px;letter-spacing:5px;color:#FAF3E8;line-height:1.25}
-  .logo::after{content:"";display:block;width:44px;height:3px;background:#FBC22A;margin:10px auto 0}
-  header span{display:block;margin-top:12px;color:#e9e2d6;font-size:15px}
+  .topbar{background:#FAF3E8;border-bottom:3px solid #FBC22A}
+  .topbar div{max-width:1120px;margin:0 auto;padding:0 20px;min-height:60px;display:flex;align-items:center}
+  .logo{font-weight:700;font-size:16px;letter-spacing:3px;color:#183320;text-decoration:none}
+  .intro{background:#183320;color:#FAF3E8;text-align:center;padding:32px 20px;font-size:18px;font-weight:600}
   main{max-width:1120px;margin:0 auto;padding:32px 20px 48px}
   h1{font-size:24px;color:#183320;margin:0 0 20px}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
@@ -28,7 +28,8 @@
 </style>
 </head>
 <body>
-<header><p class="logo">INMOBILIARIA<br>CORTÉS</p><span>Inmuebles en venta en Medellín</span></header>
+<header class="topbar"><div><a class="logo" href="/">INMOBILIARIA CORTÉS</a></div></header>
+<div class="intro">Inmuebles en venta en Medellín</div>
 <main>
   <h1>Inmuebles disponibles</h1>
   <div class="grid">

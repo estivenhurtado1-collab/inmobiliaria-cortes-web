@@ -27,9 +27,11 @@
   .btn-am:hover{background:#ffd255}
 
   /* Logo */
-  .topbar{background:var(--verde);text-align:center;padding-top:16px;padding-bottom:4px}
-  .logo{display:inline-block;font-weight:700;font-size:15px;letter-spacing:4px;color:var(--crema);line-height:1.25;text-decoration:none}
-  .logo::after{content:"";display:block;width:34px;height:2px;background:var(--amarillo);margin:6px auto 0}
+  .topbar{background:var(--crema);border-bottom:3px solid var(--amarillo)}
+  .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+  .logo{font-weight:700;font-size:16px;letter-spacing:3px;color:var(--verde);text-decoration:none;white-space:nowrap}
+  .logo b{color:var(--verde);font-weight:700}
+  .top-wa{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:999px;background:var(--verde);color:var(--crema);font-weight:600;font-size:14px;text-decoration:none}
 
   /* Inicio con el video */
   .heroband{background:var(--verde);color:var(--crema);padding-bottom:40px}
@@ -100,13 +102,19 @@
     .info .btn{width:100%}
     .bar-txt{display:none}
     .bar .btn{width:100%}
+    .logo{font-size:14px;letter-spacing:2px}
+    .top-wa-txt{display:none}
+    .top-wa{width:44px;padding:0;justify-content:center}
     .asesor{flex-direction:column;text-align:center}
   }
 </style>
 </head>
 <body>
 
-<div class="topbar"><a class="logo" href="/">INMOBILIARIA<br>CORTÉS</a></div>
+<div class="topbar"><div class="wrap topbar-in">
+  <a class="logo" href="/">INMOBILIARIA CORTÉS</a>
+  <a class="top-wa js-wa" href="#" aria-label="Escribir por WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg><span class="top-wa-txt">WhatsApp</span></a>
+</div></div>
 
 <div class="heroband">
 <header class="wrap hero">
