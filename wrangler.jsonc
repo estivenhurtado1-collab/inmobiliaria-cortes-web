@@ -1,6 +1,6 @@
 {
   // Configuración para que Cloudflare publique la carpeta "public" automáticamente
-  "name": "sweet-disk-476e",
+  "name": "inmobiliaria-cortes",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public",
