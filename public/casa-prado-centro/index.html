@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="es">
 <head>
+<!-- Etiqueta de Google (Google Ads) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5X639T55"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Casa en venta en Prado Centro, Medellín | $760 millones · Inmobiliaria Cortés</title>
@@ -242,7 +249,13 @@
   var WHATSAPP = "573143347857";
   var MENSAJE = "Hola, me interesa la casa en Prado Centro de $760 millones. ¿Me das más información?";
   var link = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(MENSAJE);
-  document.querySelectorAll(".js-wa").forEach(function(a){ a.href = link; a.target = "_blank"; a.rel = "noopener"; });
+  document.querySelectorAll(".js-wa").forEach(function(a){
+    a.href = link; a.target = "_blank"; a.rel = "noopener";
+    a.addEventListener("click", function(){
+      // Registra el clic en WhatsApp como contacto (conversión de Google Ads)
+      try { gtag("event", "whatsapp_click", { inmueble: "casa-prado-centro" }); } catch(e) {}
+    });
+  });
 
   var v = document.getElementById("reel"), b = document.getElementById("sound"), pb = document.getElementById("play");
   function syncPlay(){
