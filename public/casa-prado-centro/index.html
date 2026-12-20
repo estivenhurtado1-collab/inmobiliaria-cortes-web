@@ -256,12 +256,25 @@
   var link = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(MENSAJE);
   document.querySelectorAll(".js-wa").forEach(function(a){
     a.href = link; a.target = "_blank"; a.rel = "noopener";
-    a.addEventListener("click", function(){
-      // Registra el clic en WhatsApp como contacto (conversión de Google Ads)
+    a.addEventListener("click", function(e){
+      // Primero avisa a Google Ads del clic (conversión) y después abre WhatsApp,
+      // para que el aviso no se pierda al salir de la página.
+      e.preventDefault();
+      var abierto = false;
+      function abrirWhatsApp(){
+        if (abierto) return;
+        abierto = true;
+        window.location.href = link;
+      }
       try {
-        gtag("event", "conversion", { send_to: "AW-18628485955/MZsVCMnT8skdEMPG4LJF" });
         gtag("event", "whatsapp_click", { inmueble: "casa-prado-centro" });
-      } catch(e) {}
+        gtag("event", "conversion", {
+          send_to: "AW-18628485955/MZsVCMnT8skdEMPG4LJF",
+          event_callback: abrirWhatsApp
+        });
+      } catch(err) {}
+      // Respaldo: si Google no responde en 1 segundo, abre WhatsApp igual
+      setTimeout(abrirWhatsApp, 1000);
     });
   });
 
