@@ -80,6 +80,15 @@ h1,h2,h3,.precio{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:
 .zonas a{min-height:44px;display:flex;align-items:center;gap:6px;color:#d5e2d7;text-shadow:0 1px 4px var(--bosque)}
 .zonas a.on{color:var(--amarillo)}
 .zonas b{font-weight:700}
+.botones{display:none}
+/* En celular los lugares van sobre el mapa, con forma de botón */
+@media(max-width:899px){
+ .zonas{gap:8px;bottom:8px;font-size:13px}
+ .zonas a{min-height:40px;padding:0 13px;border-radius:99px;background:var(--bosque);border:1.5px solid rgba(255,255,255,.55);color:#fff;text-shadow:none;white-space:nowrap}
+ .zonas a.on{background:var(--amarillo);border-color:var(--amarillo);color:var(--bosque)}
+}
+@media(max-width:359px){.zonas{gap:5px;font-size:12px}.zonas a{padding:0 9px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
 .parada{scroll-margin-top:calc(max(var(--mapa),190px) + 24px)}
 #lista{background:var(--crema);padding:26px max(5vw,18px) 40px;display:grid;gap:38px;align-content:start}
@@ -124,14 +133,21 @@ footer{position:relative;z-index:6;background:var(--bosque);color:#d5e2d7;font-s
  .mapa{height:100svh;top:0;border-bottom:0;border-right:3px solid var(--amarillo)}
  .donde{width:100%;bottom:auto;padding:34px 0 60px 5vw;background:linear-gradient(180deg,var(--bosque) 40%,transparent)}
  .donde h2{font-size:clamp(38px,4vw,60px)}.donde p{font-size:18px}
- .zonas{left:5vw;bottom:22px;font-size:16px;gap:28px}
+ .mapa .zonas{display:none}
  .et{font-size:15px}.et.on span{font-size:18px;top:-14px}
- .parada{scroll-margin-top:9vh}
- #lista{padding:22vh 4vw 9vh;gap:9vh}.tarjeta img{aspect-ratio:3/2}
+ .col{background:var(--crema)}
+ .botones{position:sticky;z-index:4;top:0;left:auto;bottom:auto;display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:14px 4vw;font-size:15px;background:var(--crema)}
+ .botones span{margin-right:4px;color:var(--gris);font-weight:500}
+ .botones a{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--verde);background:#fff;color:var(--verde);text-shadow:none;white-space:nowrap;transition:background .2s,color .2s}
+ .botones a:hover{background:#e9efe4}
+ .botones a.on{background:var(--verde);color:#fff}.botones a.on b{color:var(--amarillo)}
+ .parada{scroll-margin-top:88px}
+ #lista{padding:10vh 4vw 9vh;gap:9vh}.tarjeta img{aspect-ratio:3/2}
  .barra{left:auto;right:12px;bottom:10px}
  .cierre{padding-block:64px 72px}.cierre>div{grid-template-columns:1.1fr 1fr;gap:64px;align-items:center;padding-top:64px}.asesor{padding:32px}.frase2{font-size:25px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-width:900px) and (max-width:1199px){.botones span{display:none}.botones a{padding:0 14px}}
 </style>
 </head>
 <body>
@@ -156,7 +172,10 @@ footer{position:relative;z-index:6;background:var(--bosque);color:#d5e2d7;font-s
     <div class="donde"><h2 id="zona">Colombia</h2><p id="muni"><span class="total">13</span> inmuebles en venta</p></div>
     <nav class="zonas" aria-label="Zonas"><a href="#eje">Eje Cafetero <b>7</b></a><a href="#medellin">Medellín <b>3</b></a><a href="#bogota">Bogotá <b>3</b></a></nav>
   </section>
-  <div id="lista"></div>
+  <div class="col">
+    <nav class="zonas botones" aria-label="Ver inmuebles por lugar"><span>Ver inmuebles en</span><a href="#eje">Eje Cafetero <b>7</b></a><a href="#medellin">Medellín <b>3</b></a><a href="#bogota">Bogotá <b>3</b></a></nav>
+    <div id="lista"></div>
+  </div>
 </main>
 
 <section class="cierre" id="cierre">
