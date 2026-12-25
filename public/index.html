@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <!-- Etiqueta de Google (Google Ads) -->
@@ -14,155 +14,320 @@
   gtag('config', 'AW-18628485955');
 </script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inmobiliaria Cortés | Inmuebles en venta</title>
 <meta name="description" content="Fincas, casas, apartamentos y edificios en venta en el Eje Cafetero, Medellín y Bogotá con Inmobiliaria Cortés.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  *{box-sizing:border-box}
-  body{margin:0;font-family:Poppins,system-ui,sans-serif;color:#1f1f1f;background:#FAF3E8}
-  .topbar{background:#FAF3E8;border-bottom:3px solid #FBC22A}
-  .topbar div{max-width:1120px;margin:0 auto;padding:0 20px;min-height:60px;display:flex;align-items:center}
-  .logo{font-weight:700;font-size:16px;letter-spacing:3px;color:#183320;text-decoration:none}
-  .intro{background:#183320;color:#FAF3E8;text-align:center;padding:32px 20px;font-size:18px;font-weight:600}
-  main{max-width:1120px;margin:0 auto;padding:32px 20px 48px}
-  h1{font-size:24px;color:#183320;margin:0 0 20px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
-  .card{background:#fff;border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 8px 24px rgba(24,51,32,.1)}
-  .card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-  .card div{padding:16px 18px 20px}
-  .pill{display:inline-block;background:#FBC22A;color:#183320;font-weight:700;font-size:12px;padding:4px 12px;border-radius:999px;text-transform:uppercase}
-  .card h2{font-size:18px;margin:10px 0 4px}
-  .card strong{color:#183320;font-size:20px}
-  .card p{margin:4px 0 0;color:#5f5a55;font-size:14px}
+:root{color-scheme:light;--bosque:#10241a;--verde:#183320;--verde2:#2b5238;--amarillo:#FBC22A;--crema:#FAF6EE;--cielo:#BFE0EA;--tinta:#1a221c;--gris:#55605a;--mapa:27svh;--barra:76px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bosque);color:var(--tinta);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--amarillo);outline-offset:3px}
+h1,h2,h3,.precio{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+
+/* Entrada */
+.entrada{position:sticky;top:0;height:100svh;min-height:400px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.entrada>img{position:absolute;inset:0;object-position:72% 40%;animation:acercar 16s ease-out both}
+.arriba{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,18px)}
+.logo{font-weight:700;font-size:15px;letter-spacing:.16em;line-height:1.3}
+.arriba nav{display:flex;align-items:center;gap:22px;font-weight:600;font-size:16px}
+.arriba nav a{display:inline-flex;align-items:center;min-height:44px}
+.arriba nav a:hover{color:var(--amarillo)}
+.arriba .borde{border:1.5px solid rgba(255,255,255,.6);border-radius:999px;padding:0 18px}
+.arriba .borde:hover{border-color:var(--amarillo)}
+.frase{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 max(5vw,18px) calc(72px + 5svh);transform:translateY(calc(var(--p,0)*-70px))}
+.frase h1{font-size:clamp(54px,min(9.4vw,19svh),136px);line-height:.98;letter-spacing:-.02em;max-width:11ch}
+.frase p{margin:22px 0 0;font-size:clamp(17px,1.6vw,21px);max-width:38ch;text-wrap:balance}
+.frase h1 em{font-style:normal;color:var(--amarillo)}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:10px 28px;border-radius:999px;font-weight:700;font-size:18px;transition:transform .15s}
+.boton:hover{transform:translateY(-2px)}
+.claro{border:1.5px solid var(--amarillo);color:var(--amarillo)}
+.cifras{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;color:var(--verde)}
+.cifras li{border-radius:18px;padding:20px 8px;text-align:center;font-size:15px;font-weight:500;line-height:1.3;background:var(--verde);color:#fff}
+.cifras li:first-child{background:var(--amarillo);color:var(--verde)}.cifras li:last-child{background:var(--cielo);color:var(--verde)}
+.cifras b{display:block;font:700 clamp(32px,4vw,50px)/1.05 Fraunces,Georgia,serif}
+@keyframes acercar{from{transform:scale(1)}to{transform:scale(1.14)}}
+.entrada::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,rgba(16,36,26,.62),rgba(16,36,26,.4) 70%),linear-gradient(180deg,rgba(16,36,26,.6),transparent 26%,transparent 76%,rgba(16,36,26,.7))}
+.entrada>*{z-index:1}.entrada>img{z-index:0}
+
+.sombra{position:absolute;inset:0;background:#07120c;opacity:calc(var(--p,0)*.6)}
+
+/* Cortina: el viaje sube por encima de la portada, que se queda quieta */
+.viaje{position:relative;z-index:1;margin-top:-72px;background:var(--bosque);border-radius:28px 28px 0 0;overflow:clip}
+/* El mapa entra grande y luego se queda fijo como franja (en computador, a un lado) */
+.mapa{position:sticky;--alto:max(var(--mapa),190px);height:calc(var(--alto) + 36svh);top:-36svh;z-index:5;background:var(--bosque);color:#fff;overflow:hidden;border-bottom:3px solid var(--amarillo)}
+.mapa svg{position:absolute;inset:0;width:100%;height:100%}
+.mapa path{fill:var(--verde2);stroke:#7fa386;stroke-width:1;vector-effect:non-scaling-stroke;transition:fill .5s}
+.mapa path.on{fill:#467a51}
+.mapa polyline{fill:none;stroke:var(--amarillo);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.mapa polyline.ruta{opacity:.4;stroke-dasharray:2 7}
+.et{position:absolute;left:0;top:0;white-space:nowrap;font-size:13px;font-weight:600;pointer-events:none;transition:opacity .3s;text-shadow:0 1px 4px var(--bosque)}
+.et i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--bosque)}
+.et span{position:absolute;top:-10px;left:13px}
+.et.izq span{left:auto;right:13px}
+.et.on i{background:var(--amarillo);transform:scale(1.7)}
+.et.on span{color:var(--amarillo);font-size:15px;top:-12px;left:18px}.et.izq.on span{left:auto;right:18px}
+.et.dep{font-weight:500;color:#b9cdbd}.et.dep span{left:0;transform:translateX(-50%)}
+.donde{position:absolute;left:0;top:0;bottom:0;width:46%;padding:14px 0 0 max(5vw,18px);background:linear-gradient(90deg,var(--bosque) 62%,transparent)}
+.todo .donde{background:none}
+.donde h2{font-size:25px}
+.donde p{margin:5px 0 0;font-size:14px;color:#d5e2d7}
+.zonas{position:absolute;left:max(5vw,18px);bottom:4px;display:flex;gap:18px;font-size:13px;font-weight:600}
+.zonas a{min-height:44px;display:flex;align-items:center;gap:6px;color:#d5e2d7;text-shadow:0 1px 4px var(--bosque)}
+.zonas a.on{color:var(--amarillo)}
+.zonas b{font-weight:700}
+
+.parada{scroll-margin-top:calc(max(var(--mapa),190px) + 24px)}
+#lista{background:var(--crema);padding:26px max(5vw,18px) 40px;display:grid;gap:38px;align-content:start}
+.tarjeta{display:block;width:100%;max-width:680px;margin:auto}
+.tarjeta img{height:auto;aspect-ratio:4/3;border-radius:18px}
+.lugar{margin:14px 0 4px;font-weight:600;font-size:15px;color:#3f6b48}
+.precio{font-size:clamp(31px,3.4vw,46px);color:var(--verde)}
+.tarjeta h3{font:600 18px/1.35 Inter,system-ui,sans-serif;margin-top:6px}
+.dato{margin:2px 0 6px;color:var(--gris)}
+.ver{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--verde);text-decoration:underline;text-decoration-color:var(--amarillo);text-decoration-thickness:3px;text-underline-offset:7px}
+
+/* Cierre */
+.cierre{position:relative;z-index:6;background:var(--crema);padding:12px max(5vw,18px) 48px}
+.cierre>div{max-width:1120px;margin:auto;display:grid;gap:30px;border-top:3px solid var(--amarillo);padding-top:40px}
+.cierre h2{font-size:clamp(36px,5vw,64px);color:var(--verde)}
+.historia p{margin:16px 0 0;font-size:18px;max-width:46ch}
+.asesor{background:var(--verde);color:#fff;border-radius:22px;padding:22px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center}
+.asesor img{width:84px;height:84px;border-radius:50%;object-position:42% 20%;border:3px solid var(--amarillo)}
+.asesor p{margin:0}
+.quien{grid-column:2;grid-row:1;font-size:15px;color:#d5e2d7}.quien b{display:block;font-size:18px;color:#fff}
+.frase2{grid-column:1/-1;font:500 21px/1.35 Fraunces,Georgia,serif}
+footer{position:relative;z-index:6;background:var(--bosque);color:#d5e2d7;font-size:14px;padding:22px max(5vw,18px) calc(var(--barra) + 22px)}
+
+.vende{position:relative;z-index:6;background:var(--verde);color:#fff;padding:48px max(5vw,18px)}
+.vende>div{max-width:1120px;margin:auto}
+.vende h2{font-size:clamp(34px,4.4vw,56px)}
+.vende p{margin:12px 0 24px;font-size:18px}
+
+/* WhatsApp aparece al bajar; en la entrada manda el título */
+.barra{position:fixed;z-index:9;left:0;right:0;bottom:0;padding:8px max(4vw,14px) 12px;pointer-events:none}
+.barra{transition:transform .3s,visibility .3s}.barra.fuera{transform:translateY(120%);visibility:hidden}
+.wa{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:8px 26px;border-radius:999px;background:#25D366;color:#08240f;font-weight:700;font-size:17px;line-height:1.2;box-shadow:0 8px 26px rgba(0,0,0,.35)}
+.wa small{display:block;font-weight:500;font-size:13px}
+
+@media(max-width:599px){.largo{display:none}.logo span{display:block}.arriba nav{gap:16px}}
+@media(min-width:900px){
+ :root{--barra:40px}
+.frase h1{max-width:none}.frase h1 em::after{content:"\A";white-space:pre}
+ .entrada>img{left:-34%;width:134%;max-width:none}
+ .viaje{display:grid;grid-template-columns:42% 58%}
+ .viaje{border-radius:44px 44px 0 0}
+ .mapa{height:100svh;top:0;border-bottom:0;border-right:3px solid var(--amarillo)}
+ .donde{width:100%;bottom:auto;padding:34px 0 60px 5vw;background:linear-gradient(180deg,var(--bosque) 40%,transparent)}
+ .donde h2{font-size:clamp(38px,4vw,60px)}.donde p{font-size:18px}
+ .zonas{left:5vw;bottom:22px;font-size:16px;gap:28px}
+ .et{font-size:15px}.et.on span{font-size:18px;top:-14px}
+ .parada{scroll-margin-top:9vh}
+ #lista{padding:22vh 4vw 9vh;gap:9vh}.tarjeta img{aspect-ratio:3/2}
+ .barra{left:auto;right:12px;bottom:10px}
+ .cierre{padding-block:64px 72px}.cierre>div{grid-template-columns:1.1fr 1fr;gap:64px;align-items:center;padding-top:64px}.asesor{padding:32px}.frase2{font-size:25px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header class="topbar"><div><a class="logo" href="/">INMOBILIARIA CORTÉS</a></div></header>
-<div class="intro">Inmuebles en venta en el Eje Cafetero, Medellín y Bogotá</div>
-<main>
-  <h1>Inmuebles disponibles</h1>
-  <div class="grid">
-    <a class="card" href="/finca-quimbaya/">
-      <img src="/finca-quimbaya/dron-cultivo.jpg" alt="Finca bananera en Quimbaya vista con dron">
-      <div>
-        <span class="pill">Quimbaya, Quindío</span>
-        <h2>Finca bananera · 13,3 hectáreas</h2>
-        <strong>$2.300 millones</strong>
-        <p>Banano en producción · Casa con 2 apartamentos · Guaduales</p>
-      </div>
-    </a>
-    <a class="card" href="/casa-prado-centro/">
-      <img src="/casa-prado-centro/fachada.jpg" alt="Casa en Prado Centro">
-      <div>
-        <span class="pill">Prado Centro</span>
-        <h2>Casa comercial · Lote 192 m²</h2>
-        <strong>$760 millones</strong>
-        <p>143 m² construidos · 5 salones · A una cuadra del Metro</p>
-      </div>
-    </a>
-    <a class="card" href="/finca-montenegro/">
-      <img src="/finca-montenegro/dron-casa.jpg" alt="Vista con dron de la finca en Montenegro, con la casa y el banano" loading="lazy">
-      <div>
-        <span class="pill">Montenegro, Quindío</span>
-        <h2>Finca con establo y banano</h2>
-        <strong>$1.700 millones</strong>
-        <p>9,3 ha 14,5 cuadras · 2.500 matas de banano</p>
-      </div>
-    </a>
-    <a class="card" href="/predio-filandia/">
-      <img src="/predio-filandia/dron-paisaje.jpg" alt="Vista con dron del predio en Filandia, con montañas y bosque" loading="lazy">
-      <div>
-        <span class="pill">Filandia, Quindío</span>
-        <h2>Predio para desarrollar en Filandia</h2>
-        <strong>$7.500 millones</strong>
-        <p>9,6 ha 95.826 m² · ~25 lotes estimados</p>
-      </div>
-    </a>
-    <a class="card" href="/casa-campestre-filandia/">
-      <img src="/casa-campestre-filandia/casa.jpg" alt="Casa campestre en Filandia con jardín amplio" loading="lazy">
-      <div>
-        <span class="pill">Filandia, Quindío</span>
-        <h2>Casa campestre en una sola planta</h2>
-        <strong>$2.000 millones</strong>
-        <p>6.110 m² de lote · 314 m² de casa</p>
-      </div>
-    </a>
-    <a class="card" href="/casa-filandia/">
-      <img src="/casa-filandia/sala.jpg" alt="Sala de la casa en Filandia" loading="lazy">
-      <div>
-        <span class="pill">Filandia, Quindío</span>
-        <h2>Casa en el pueblo de Filandia</h2>
-        <strong>$850 millones</strong>
-        <p>211 m² construidos · 3 habitaciones</p>
-      </div>
-    </a>
-    <a class="card" href="/casa-cerritos/">
-      <img src="/casa-cerritos/casa.jpg" alt="Casa campestre en Cerritos con jardín" loading="lazy">
-      <div>
-        <span class="pill">Cerritos, Pereira</span>
-        <h2>Casa campestre con piscina</h2>
-        <strong>$1.500 millones</strong>
-        <p>626 m² construidos · 1.120 m² de lote</p>
-      </div>
-    </a>
-    <a class="card" href="/casa-fontibon/">
-      <img src="/casa-fontibon/fachada.jpg" alt="Fachada de la casa esquinera en Fontibón" loading="lazy">
-      <div>
-        <span class="pill">Fontibón, Bogotá</span>
-        <h2>Casa esquinera en Villemar</h2>
-        <strong>$320 millones</strong>
-        <p>109 m² construidos · 3 habitaciones</p>
-      </div>
-    </a>
-    <a class="card" href="/apartamento-fontibon/">
-      <img src="/apartamento-fontibon/torres.jpg" alt="Torres del Conjunto Porto 13 en Fontibón" loading="lazy">
-      <div>
-        <span class="pill">Fontibón, Bogotá</span>
-        <h2>Apartamento en Conjunto Porto 13</h2>
-        <strong>$280 millones</strong>
-        <p>37 m² de área · 2 habitaciones</p>
-      </div>
-    </a>
-    <a class="card" href="/edificio-prado-medellin/">
-      <img src="/edificio-prado-medellin/frente-belalcazar.jpg" alt="Fachada del edificio en Prado, Medellín" loading="lazy">
-      <div>
-        <span class="pill">Prado, Medellín</span>
-        <h2>Edificio con dos frentes en Prado</h2>
-        <strong>$7.000 millones</strong>
-        <p>2.403 m² construidos · 925 m² de lote</p>
-      </div>
-    </a>
-    <a class="card" href="/bodega-prado-centro/">
-      <img src="/bodega-prado-centro/fachada.jpg" alt="Fachada de la casa lote en Prado Centro" loading="lazy">
-      <div>
-        <span class="pill">Prado Centro, Medellín</span>
-        <h2>Casa lote para bodega u oficinas</h2>
-        <strong>$850 millones</strong>
-        <p>236 m² de lote · 210 m² construidos</p>
-      </div>
-    </a>
-    <a class="card" href="/finca-acacias/">
-      <img src="/finca-acacias/dron.jpg" alt="Vista con dron de la finca en Montenegro, Quindío" loading="lazy">
-      <div>
-        <span class="pill">Montenegro, Quindío</span>
-        <h2>Finca para proyecto de loteo</h2>
-        <strong>$5.000 millones</strong>
-        <p>8,7 ha 86.676 m² · ~28 lotes de 3.000 m²</p>
-      </div>
-    </a>
-    <a class="card" href="/apartaestudio-centro-bogota/">
-      <img src="/apartaestudio-centro-bogota/entrada.jpg" alt="Apartaestudio en el piso 10 con ventanal hacia el centro de Bogotá" loading="lazy">
-      <div>
-        <span class="pill">Centro, Bogotá</span>
-        <h2>Apartaestudio como nuevo en el piso 10</h2>
-        <strong>$220 millones</strong>
-        <p>25 m² construidos · 22 m² privados</p>
-      </div>
-    </a>
+
+<header class="entrada" id="inicio">
+  <img src="/predio-filandia/dron-paisaje.jpg" alt="Montañas y bosque en Filandia, Quindío, vistos con dron" fetchpriority="high">
+  <div class="sombra"></div>
+  <div class="arriba">
+    <div class="logo">INMOBILIARIA <span>CORTÉS</span></div>
+    <nav aria-label="Principal"><a href="#eje">Comprar</a><a class="borde" data-wa="vender" href="https://wa.me/573143347857?text=CONTACTO.%20Hola%2C%20quiero%20vender%20un%20inmueble%20con%20ustedes." target="_blank" rel="noopener">Vender<span class="largo">&nbsp;mi inmueble</span></a></nav>
   </div>
+  <div class="frase">
+    <h1>Tu próximo <em>inmueble</em> está aquí</h1>
+    <p>Fincas, casas y edificios en venta en el Eje Cafetero, Medellín y Bogotá.</p>
+  </div>
+</header>
+
+<main class="viaje" id="viaje">
+  <section class="mapa" id="mapa" aria-label="Mapa de Colombia con la ubicación de los inmuebles">
+    <svg aria-hidden="true"><g id="g"></g></svg>
+    <div id="ets" aria-hidden="true"></div>
+    <div class="donde"><h2 id="zona">Colombia</h2><p id="muni"><span class="total">13</span> inmuebles en venta</p></div>
+    <nav class="zonas" aria-label="Zonas"><a href="#eje">Eje Cafetero <b>7</b></a><a href="#medellin">Medellín <b>3</b></a><a href="#bogota">Bogotá <b>3</b></a></nav>
+  </section>
+  <div id="lista"></div>
 </main>
+
+<section class="cierre" id="cierre">
+  <div>
+    <ul class="cifras">
+      <li><b>+15</b>años vendiendo</li>
+      <li><b class="total">13</b>inmuebles hoy</li>
+      <li><b>3</b>zonas del país</li>
+    </ul>
+    <div class="historia">
+      <h2>Inmobiliaria Cortés</h2>
+      <p>Llevamos más de 15 años vendiendo inmuebles y contamos con un equipo especializado. Hoy tenemos fincas, casas, apartamentos y edificios en venta en el Eje Cafetero, Medellín y Bogotá.</p>
+    </div>
+    <div class="asesor">
+      <img src="/casa-prado-centro/asesor.jpg" alt="Estiven Hurtado, Inmobiliaria Cortés" loading="lazy">
+      <p class="frase2">Te acompaño en todo el proceso, desde la primera pregunta hasta la firma de la escritura</p>
+      <p class="quien"><b>Estiven Hurtado</b>Inmobiliaria Cortés</p>
+    </div>
+  </div>
+</section>
+<section class="vende">
+  <div>
+    <h2>¿Quieres vender tu inmueble?</h2>
+    <p>Escríbeme y cuéntame qué tienes y dónde está.</p>
+    <a class="boton claro" data-wa="vender" href="https://wa.me/573143347857?text=CONTACTO.%20Hola%2C%20quiero%20vender%20un%20inmueble%20con%20ustedes." target="_blank" rel="noopener">Quiero vender mi inmueble</a>
+  </div>
+</section>
+<footer>Inmobiliaria Cortés. Inmuebles en venta en el Eje Cafetero, Medellín y Bogotá.</footer>
+
+<div class="barra fuera" id="barra"><a class="wa" id="wa" data-wa="comprar" href="https://wa.me/573143347857" target="_blank" rel="noopener">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
+  <span>Escríbeme CONTACTO<small id="wasub">por WhatsApp</small></span></a></div>
+
+<script src="/mapa.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+
+// Punto por municipio o barrio (nunca la dirección exacta). lado: hacia dónde va el nombre
+const LUGARES = {
+  quimbaya:  {n:"Quimbaya",  lat:4.624, lon:-75.763, dep:"Quindío", lado:"izq"},
+  montenegro:{n:"Montenegro",lat:4.566, lon:-75.750, dep:"Quindío"},
+  filandia:  {n:"Filandia",  lat:4.674, lon:-75.658, dep:"Quindío"},
+  cerritos:  {n:"Cerritos",  lat:4.790, lon:-75.830, dep:"Risaralda", lado:"izq"},
+  prado:     {n:"Medellín",     lat:6.257, lon:-75.562, dep:"Antioquia"},
+  fontibon:  {n:"Fontibón",  lat:4.673, lon:-74.146, dep:"Bogotá", lado:"izq"},
+  centro:    {n:"Centro",    lat:4.605, lon:-74.073, dep:"Bogotá"}
+};
+const DEPS = [["Quindío",4.43,-75.70],["Risaralda",5.08,-75.95],["Valle del Cauca",4.35,-76.15],["Tolima",4.45,-75.28],["Caldas",5.28,-75.45],["Antioquia",6.75,-75.6],["Cundinamarca",5.05,-74.2]];
+const ZONAS = [["Eje Cafetero",4.66,-75.75,"izq"],["Medellín",6.257,-75.562,"izq"],["Bogotá",4.673,-74.146,""]];
+
+// El recorrido, en orden. Cada inmueble es una parada con su tarjeta
+const PARADAS = [
+ {id:"eje", zona:"Eje Cafetero", l:"quimbaya", lugar:"Quimbaya, Quindío", i:[
+  {s:"finca-quimbaya",f:"finca-quimbaya/dron-cultivo",t:"Finca bananera",p:"$2.300 millones",d:"13,3 hectáreas con banano en producción",m:"la finca bananera en Quimbaya",c:"la finca de Quimbaya"}]},
+ {zona:"Eje Cafetero", l:"montenegro", lugar:"Montenegro, Quindío", i:[
+  {s:"finca-montenegro",f:"finca-montenegro/dron-casa",t:"Finca con establo y banano",p:"$1.700 millones",d:"9,3 hectáreas con 2.500 matas de banano",m:"la finca con establo y banano en Montenegro",c:"la finca con establo"},
+  {s:"finca-acacias",f:"finca-acacias/dron",t:"Finca para proyecto de loteo",p:"$5.000 millones",d:"8,7 hectáreas, unos 28 lotes de 3.000 m²",m:"la finca para loteo en Montenegro",c:"la finca para loteo"}]},
+ {zona:"Eje Cafetero", l:"filandia", lugar:"Filandia, Quindío", i:[
+  {s:"predio-filandia",f:"predio-filandia/dron-paisaje",t:"Predio para desarrollar",p:"$7.500 millones",d:"9,6 hectáreas, unos 25 lotes estimados",m:"el predio para desarrollar en Filandia",c:"el predio de Filandia"}]},
+ {zona:"Eje Cafetero", l:"filandia", lugar:"Filandia, Quindío", i:[
+  {s:"casa-campestre-filandia",f:"casa-campestre-filandia/casa",t:"Casa campestre en una sola planta",p:"$2.000 millones",d:"6.110 m² de lote y 314 m² de casa",m:"la casa campestre en Filandia",c:"la casa campestre de Filandia"}]},
+ {zona:"Eje Cafetero", l:"filandia", lugar:"Filandia, Quindío", i:[
+  {s:"casa-filandia",f:"casa-filandia/sala",t:"Casa en el pueblo",p:"$850 millones",d:"211 m² construidos, 3 habitaciones",m:"la casa en el pueblo de Filandia",c:"la casa del pueblo de Filandia"}]},
+ {zona:"Eje Cafetero", l:"cerritos", lugar:"Cerritos, Pereira", i:[
+  {s:"casa-cerritos",f:"casa-cerritos/piscina",t:"Casa campestre con piscina",p:"$1.500 millones",d:"626 m² construidos en 1.120 m² de lote",m:"la casa con piscina en Cerritos",c:"la casa de Cerritos"}]},
+ {id:"medellin", zona:"Medellín", l:"prado", lugar:"Prado, Medellín", i:[
+  {s:"edificio-prado-medellin",f:"edificio-prado-medellin/frente-belalcazar",t:"Edificio con dos frentes",p:"$7.000 millones",d:"2.403 m² construidos en 925 m² de lote",m:"el edificio en Prado, Medellín",c:"el edificio de Prado"}]},
+ {zona:"Medellín", l:"prado", lugar:"Prado Centro, Medellín", i:[
+  {s:"casa-prado-centro",f:"casa-prado-centro/fachada",t:"Casa comercial",p:"$760 millones",d:"Lote de 192 m², a una cuadra del Metro",m:"la casa comercial en Prado Centro",c:"la casa de Prado Centro"},
+  {s:"bodega-prado-centro",f:"bodega-prado-centro/fachada",t:"Casa lote para bodega u oficinas",p:"$850 millones",d:"236 m² de lote y 210 m² construidos",m:"la casa lote en Prado Centro",c:"la casa lote de Prado Centro"}]},
+ {id:"bogota", zona:"Bogotá", l:"fontibon", lugar:"Fontibón, Bogotá", i:[
+  {s:"casa-fontibon",f:"casa-fontibon/fachada",t:"Casa esquinera en Villemar",p:"$320 millones",d:"109 m² construidos, 3 habitaciones",m:"la casa esquinera en Fontibón",c:"la casa de Fontibón"},
+  {s:"apartamento-fontibon",f:"apartamento-fontibon/torres",t:"Apartamento en Porto 13",p:"$280 millones",d:"37 m², 2 habitaciones",m:"el apartamento en Fontibón",c:"el apartamento de Fontibón"}]},
+ {zona:"Bogotá", l:"centro", lugar:"Centro, Bogotá", i:[
+  {s:"apartaestudio-centro-bogota",f:"apartaestudio-centro-bogota/entrada",t:"Apartaestudio como nuevo en el piso 10",p:"$220 millones",d:"25 m² construidos, 22 m² privados",m:"el apartaestudio en el centro de Bogotá",c:"el apartaestudio del centro"}]}
+].flatMap(p => p.i.map((x,n) => ({...p, id:n?"":p.id, x})));
+
+const foto = (x,l) => `<img src="/${x.f}.jpg" alt="${x.t} en ${l}" loading="lazy">`;
+$("lista").innerHTML = PARADAS.map(({id,lugar,x}) => `<a class="parada tarjeta" ${id?`id="${id}"`:""} href="/${x.s}/">${foto(x,lugar)}<div><p class="lugar">${lugar}</p><p class="precio">${x.p}</p><h3>${x.t}</h3><p class="dato">${x.d}</p><span class="ver">Ver fotos y detalles</span></div></a>`).join("");
+
+// Conteos: salen solos de la lista de arriba
+document.querySelectorAll(".total").forEach(e => e.textContent = PARADAS.length);
+document.querySelectorAll(".zonas a").forEach(a => { const b = a.querySelector("b"); b.textContent = PARADAS.filter(p => p.id === a.hash.slice(1) || a.textContent.startsWith(p.zona)).length; });
+
+// Mapa
+const xy = (lat,lon) => [(lon+79.2)*70, (12.7-lat)*70];
+for (const k in LUGARES) LUGARES[k].xy = xy(LUGARES[k].lat, LUGARES[k].lon);
+const pts = PARADAS.map(p => LUGARES[p.l].xy);
+$("g").innerHTML = MAPA.map(([n,d]) => `<path data-n="${n}" d="${d}"/>`).join("")
+  + `<polyline class="ruta" points="${pts.join(" ")}"/><polyline id="hecho"/>`;
+const et = (n,c,q,k) => { const e = document.createElement("div"); e.className = "et "+c; e.innerHTML = (c.includes("dep")?"":"<i></i>")+`<span>${n}</span>`; $("ets").append(e); return {e,xy:q,k}; };
+const eLug = Object.entries(LUGARES).map(([k,l]) => et(l.n, l.lado||"", l.xy, k));
+const eDep = DEPS.map(d => et(d[0], "dep", xy(d[1],d[2])));
+const eZon = ZONAS.map(z => et(z[0], z[3], xy(z[1],z[2])));
+
+const mapa = $("mapa"), viaje = $("viaje"), els = [...document.querySelectorAll(".parada")];
+const quieto = matchMedia("(prefers-reduced-motion:reduce)");
+const lerp = (a,b,t) => a+(b-a)*t, tope = (v,a,b) => Math.min(b,Math.max(a,v));
+let antes = -2;
+
+function pintar(){
+  const vh = innerHeight, W = mapa.clientWidth, alto = mapa.clientHeight, ancho = innerWidth >= 900;
+  // H = franja fija; v = lo que ya se escondió arriba; R = parte del mapa que se ve
+  const H = alto + (parseFloat(getComputedStyle(mapa).top)||0), arriba = mapa.getBoundingClientRect().top;
+  const v = tope(-arriba,0,alto-H), R = tope(vh-arriba,200,alto)-v, g = ancho ? 0 : tope((R-H)/(alto-H),0,1);
+  // Cámaras: Colombia entera y luego una por parada
+  const k = R/alto;
+  const general = {x:430, y:595, s:Math.min((R-70*g)*.9/1190, W*(ancho?.62:.86)/870)};
+  const cams = [general, ...PARADAS.map((p,i) => ({x:pts[i][0], y:pts[i][1], s:p.zona==="Eje Cafetero"?(ancho?14:8):p.zona==="Bogotá"?(ancho?14:9):3.4}))];
+  const ref = ancho ? vh*.5 : (H+vh)/2;
+  const ys = [viaje.getBoundingClientRect().top + ref - (ancho ? vh*.25 : 0), ...els.map(e => { const r = e.getBoundingClientRect(); return r.top+r.height/2; })];
+  let i = 0; while (i < ys.length-1 && ys[i+1] <= ref) i++;
+  let t = i < ys.length-1 ? tope((ref-ys[i])/(ys[i+1]-ys[i]),0,1) : 0;
+  t = tope((t-.2)/.6,0,1); t = t*t*(3-2*t);
+  if (quieto.matches) t = t > .5 ? 1 : 0;
+  const a = cams[i], b = cams[Math.min(i+1,cams.length-1)];
+  const lejos = i > 0 && Math.hypot(a.x-b.x,a.y-b.y) > 40;
+  let s = Math.exp(lerp(Math.log(a.s),Math.log(b.s),t)); if (lejos) s *= 1-.72*Math.sin(Math.PI*t);
+  // al acercarse, primero apunta y luego entra
+  const u = i === 0 ? Math.min(1, t*1.6) : t;
+  const x = lerp(a.x,b.x,u), y = lerp(a.y,b.y,u);
+  const ini = i===0 ? 1-t : 0;
+  const cx = W*(ancho?lerp(.5,lerp(.8,.62,k),ini):lerp(.66,.54,g*ini)), cy = v + lerp(R*(ancho?.54:.47), ancho?R*lerp(.5,.54,k):R*.5+34*g, ini);
+  document.querySelector(".donde").style.transform = `translateY(${v}px)`;
+  $("g").setAttribute("transform",`translate(${cx-x*s} ${cy-y*s}) scale(${s})`);
+  const pon = (o,ver) => { o.e.style.transform = `translate(${cx+(o.xy[0]-x)*s}px,${cy+(o.xy[1]-y)*s}px)`; o.e.style.opacity = ver?1:0; };
+  const cerca = s > 3.2;
+  eLug.forEach(o => pon(o,cerca)); eDep.forEach(o => pon(o,cerca&&ancho)); eZon.forEach(o => pon(o,!cerca&&(ancho||s<1)));
+  $("hecho").setAttribute("points", i===0 ? "" : [...pts.slice(0,i),[x,y]].join(" "));
+
+  const act = i-1+(t>.5?1:0);
+  if (act !== antes) {
+    antes = act; const p = PARADAS[act], L = p && LUGARES[p.l];
+    mapa.classList.toggle("todo", !p);
+    $("zona").textContent = p ? p.zona : "Colombia";
+    $("muni").textContent = p ? p.lugar : PARADAS.length+" inmuebles en venta";
+    eLug.forEach(o => o.e.classList.toggle("on", !!p && o.k===p.l));
+    document.querySelectorAll("#g path").forEach(e => e.classList.toggle("on", !!L && e.dataset.n===L.dep));
+    document.querySelectorAll(".zonas a").forEach(e => e.classList.toggle("on", !!p && e.textContent.startsWith(p.zona)));
+  }
+  $("barra").classList.toggle("fuera", viaje.getBoundingClientRect().top > vh*.3);
+  // La portada se oscurece y sube un poco mientras la tapa la cortina
+  const ent = $("inicio"), p = tope(scrollY/vh,0,1);
+  ent.style.setProperty("--p", quieto.matches ? 0 : p); ent.style.visibility = scrollY > vh ? "hidden" : "";
+  // El botón pregunta por el inmueble que se está viendo
+  const cierre = $("cierre").getBoundingClientRect().top < vh*.6, uno = act>=0 && !cierre && PARADAS[act].x;
+  const msj = "CONTACTO. Hola, " + (uno ? `me interesa ${uno.m} de ${uno.p}.` : "quiero información de los inmuebles en venta.");
+  $("wa").href = "https://wa.me/573143347857?text="+encodeURIComponent(msj);
+  $("wa").dataset.inmueble = uno ? uno.s : "portada";
+  $("wasub").textContent = uno ? "por "+uno.c : "por WhatsApp";
+
+}
+// Primero avisa a Google Ads del clic y después abre WhatsApp.
+// La conversión es la misma de cada inmueble; quien quiere vender solo queda como evento, no como comprador.
+document.querySelectorAll("[data-wa]").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  const link = a.href, vende = a.dataset.wa === "vender";
+  let abierto = false;
+  const abrir = () => { if (abierto) return; abierto = true; location.href = link; };
+  try {
+    gtag("event", "whatsapp_click", { inmueble: vende ? "vender" : a.dataset.inmueble || "portada" });
+    if (vende) setTimeout(abrir, 300);
+    else gtag("event", "conversion", { send_to: "AW-18628485955/MZsVCMnT8skdEMPG4LJF", event_callback: abrir });
+  } catch (err) {}
+  setTimeout(abrir, 1000);
+}));
+let pend = 0; const pedir = () => { if (!pend) pend = requestAnimationFrame(() => { pend = 0; pintar(); }); };
+addEventListener("scroll",pedir,{passive:true}); addEventListener("resize",pedir); addEventListener("load",pedir);
+pintar();
+}
+</script>
 </body>
 </html>
